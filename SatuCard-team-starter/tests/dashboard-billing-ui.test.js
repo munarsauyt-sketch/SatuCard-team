@@ -49,7 +49,8 @@ test('Plus from pricing shows 2990 KZT and recipient details outside collapsed h
     assert.equal(app.$('billing-transfer-card').readOnly, true);
     assert.equal(app.$('billing-transfer-card').closest('details'), null);
     assert.match(app.w.document.querySelector('.billing-transfer-steps').textContent, /email вашего аккаунта SatuCard/);
-    assert.match(app.$('billing-transfer-note').textContent, /Приём заявок пока закрыт/);
+    assert.equal(app.$('billing-transfer-note').textContent, '');
+    assert.equal(app.$('billing-transfer-note').hidden, true);
     assert.equal(app.$('billing-create').hidden, true);
     app.$('billing-create').dispatchEvent(new app.w.Event('submit', { cancelable: true }));
     await new Promise(setImmediate);
@@ -95,6 +96,7 @@ test('a failed refresh closes checkout and retains informational details with a 
     await settle(() => app.$('billing-status').dataset.state === 'error');
     assert.equal(app.$('billing-create').hidden, true);
     assert.match(app.$('billing-transfer-note').textContent, /Не удалось проверить доступность оплаты/);
+    assert.equal(app.$('billing-transfer-note').hidden, false);
     assert.equal(app.$('billing-transfer-amount').textContent, '2\u00a0990 ₸');
   } finally { app.dom.window.close(); }
 });

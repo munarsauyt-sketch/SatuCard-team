@@ -28,9 +28,10 @@ function renderTransfer() {
   $('billing-transfer-note').textContent = transferState === 'loading'
     ? 'Проверяем доступность оплаты. Пока не переводите деньги.'
     : transferState === 'error' ? 'Не удалось проверить доступность оплаты. Пока не переводите деньги; повторите проверку.'
-    : !orderingAvailable ? 'Приём заявок пока закрыт. Не переводите деньги до открытия оплаты.'
+    : !orderingAvailable ? ''
     : !supported ? 'Этот тариф пока недоступен для покупки. Выберите другой тариф. Пока не переводите деньги.'
     : 'Сначала создайте заявку, затем переведите сумму, указанную в ней.';
+  $('billing-transfer-note').hidden = !$('billing-transfer-note').textContent;
 }
 
 function renderSelectedPlanBenefits(plans, planId) {
