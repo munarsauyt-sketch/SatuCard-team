@@ -278,7 +278,18 @@
             }
             updateContact();
             document.addEventListener('satucard:language-change', updateContact);
-            document.querySelector('.shared-card-actions').prepend(contact);
+            const price = content.querySelector('.shared-price-block');
+            const purchase = document.createElement('div');
+            purchase.className = 'shared-purchase';
+            price.before(purchase);
+            purchase.append(price, contact);
+            const narrow = window.matchMedia?.('(max-width: 800px)');
+            const position = () => {
+              if (narrow?.matches) content.prepend(purchase);
+              else content.querySelector('.shared-card-note').before(purchase);
+            };
+            position();
+            narrow?.addEventListener?.('change', position);
           }
         } catch (_) {}
       }

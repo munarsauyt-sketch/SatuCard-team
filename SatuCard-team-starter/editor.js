@@ -132,9 +132,10 @@
   function withoutSampleSettings(settings, sampleKey) {
     if (!sampleKey) return settings;
     const sample = renderer.normalize(samples[sampleKey]);
+    const poster = window.SATUCARD_POSTERS?.[sampleKey];
     const result = { ...settings, features: settings.features.filter(value => !sample.features.includes(value)) };
     for (const key of ['title', 'subtitle', 'description', 'badge']) {
-      if (settings[key] === sample[key]) result[key] = '';
+      if (settings[key] === sample[key] || settings[key] === poster?.[key]) result[key] = '';
     }
     if (settings.category === sample.category) result.category = 'generic';
     if (settings.price === sample.price && settings.oldPrice === null) result.price = null;
@@ -438,27 +439,47 @@
       if (typeof document === 'undefined' || !document?.defaultView || !form.isConnected) return;
       if (image.naturalWidth && image.naturalHeight) {
         sampleThumbCache.set(sampleKey, image);
-        renderThumbnails();
+        renderThumbnails(sampleKey);
       }
     };
-    image.onerror = () => sampleThumbCache.delete(sampleKey);
+    image.onerror = () => {
+      sampleThumbCache.set(sampleKey, 'failed');
+      renderThumbnails(sampleKey);
+    };
     image.src = src;
     return null;
   }
-  function renderThumbnails() {
+  const visibleTiles = new Set();
+  const tileObserver = typeof IntersectionObserver === 'function' && new IntersectionObserver(entries => {
+    const entering = new Set();
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        visibleTiles.add(entry.target);
+        entering.add(entry.target);
+      } else visibleTiles.delete(entry.target);
+    }
+    if (entering.size) renderThumbnails(null, entering);
+  }, { rootMargin: '160px' });
+
+  function renderThumbnails(loadedKey, tiles = visibleTiles) {
     if (typeof document === 'undefined' || !document?.defaultView || !form.isConnected || $('panel-templates')?.hidden) return;
     const userPhoto = hasUserPhoto();
+    if (loadedKey && (userPhoto || lockedProduct)) return;
     const currentAssets = imageAssets();
     const logo = assets.get(model.logoId)?.image || null;
     document.querySelectorAll('#template-grid .template-tile:not([hidden]) [data-template]').forEach(button => {
+      if (tileObserver && !tiles.has(button)) return;
       const key = button.dataset.template;
       if (userPhoto || lockedProduct) {
         renderer.render(button.querySelector('canvas'), { ...model.settings, template: key, customColors: false, format: 'portrait' }, currentAssets, { scale: 0.22 });
         return;
       }
       const sampleKey = templateSampleFor(key);
+      if (loadedKey && loadedKey !== sampleKey) return;
       const sample = samples[sampleKey] || samples.headphones;
-      const photo = loadSampleThumb(sampleKey) || currentAssets.photo;
+      const image = loadSampleThumb(sampleKey);
+      if (!image) return;
+      const photo = image === 'failed' ? currentAssets.photo : image;
       const thumbSettings = {
         ...model.settings, ...sample,
         oldPrice: null, template: key, customColors: false, format: 'portrait',
@@ -488,6 +509,7 @@
       fav.textContent = isFav ? '★' : '☆';
       tile.append(button, fav);
       $('template-grid').append(tile);
+      if (tileObserver) tileObserver.observe(button);
     }
     applyTemplateFilter();
     for (const [tone, group] of Object.entries(palettes)) {
@@ -1459,6 +1481,11 @@
     if (hasFormat) model.settings.format = format;
     if (hasPhoto) lockedProduct = true;
     await loadSample(hasPhoto ? photo : templateSampleFor(model.settings.template), true);
+    if (params.get('layout') === 'poster' && Object.hasOwn(window.SATUCARD_POSTERS || {}, photo) && activeView().sampleKey === photo) {
+      model.settings = renderer.normalize({ ...window.SATUCARD_POSTER_SETTINGS(photo), format: model.settings.format });
+      syncForm();
+      requestRender();
+    }
     syncActiveView(); initialModel = clone(model); history = project.createHistory(model);
     initialized = true; updateHistory();
 
@@ -1605,6 +1632,15 @@
       readForm(); commit(); const keys = ['brandName', 'showBrand', 'customColors', 'background', 'accent', 'textColor', 'font'];
       model.views.forEach(view => { for (const key of keys) view.settings[key] = model.settings[key]; view.settings.customColors = true; });
       model.settings.customColors = true; syncForm(); edited(true);
+    },
+    applySellingPrice(price, original, expectedRevision) {
+      if (expectedRevision !== revision || !Number.isFinite(price) || price <= 0 || price > 999999999.99) throw new Error('Проверьте цену товара.');
+      cancelDrag();
+      commit();
+      const oldPrice = original ?? model.settings.oldPrice;
+      model.settings = renderer.normalize({ ...model.settings, price, oldPrice, showPrice: true });
+      syncForm();
+      edited(true);
     },
     applyCopy(draft, expectedRevision, options = {}) {
       if (expectedRevision !== revision) throw new Error('Карточка изменилась. Создайте подсказку заново, чтобы не затереть новые правки.');

@@ -1,5 +1,6 @@
 import { AccountError } from './account.js';
 import { ACCESS_DAYS, BILLING_PLANS, YEARLY_BILLING_PLANS } from '../billing-plans.js';
+import { TRANSFER_CARD_DISPLAY } from './payment-requisites.js';
 import { SUPPORT } from '../support.js';
 
 export const billingId = value => typeof value === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
@@ -60,7 +61,7 @@ export function publicGrant(row) {
     exhausted: used + reserved >= limit };
 }
 
-export function paymentDetails() {
+export function paymentDetails(orders = [], plans = []) {
   // Only an explicitly configured bank-hosted URL may become a payment target.
   // Card details are entered on the bank/processor page and never reach this app.
   let checkoutUrl = null;
@@ -68,7 +69,9 @@ export function paymentDetails() {
     const url = new URL(process.env.PAYMENT_CHECKOUT_URL || '');
     if (url.protocol === 'https:' && !url.username && !url.password && !url.hash) checkoutUrl = url.href;
   } catch {}
-  return { checkoutUrl: paymentRequestsEnabled() ? checkoutUrl : null, support: SUPPORT };
+  const pending = paymentRequestsEnabled() && orders.some(order => order.status === 'pending' &&
+    plans.some(plan => plan.id === order.planId && plan.priceKzt === order.amountKzt));
+  return { checkoutUrl: pending ? checkoutUrl : null, support: SUPPORT, ...(pending ? { transferCard: TRANSFER_CARD_DISPLAY } : {}) };
 }
 
 export const publicPlans = (annualReady = false) => [...BILLING_PLANS, ...(annualReady ? YEARLY_BILLING_PLANS : [])].map(({ id, name, priceKzt, models, includes, benefits, months }) =>

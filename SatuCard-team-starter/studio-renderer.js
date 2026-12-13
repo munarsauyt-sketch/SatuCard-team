@@ -46,7 +46,7 @@
   const purposes = { cover: { label: 'Обложка' }, advantages: { label: 'Преимущества' }, specifications: { label: 'Характеристики' }, dimensions: { label: 'Размеры' }, contents: { label: 'Комплектация' }, instructions: { label: 'Инструкция' } };
   const categories = { generic: { label: 'Любой товар' }, electronics: { label: 'Электроника' }, clothing: { label: 'Одежда' }, beauty: { label: 'Красота' }, home: { label: 'Дом' } };
   const designChoices = {
-    layout: ['template', 'stacked', 'photo-first', 'editorial', 'photo-left'],
+    layout: ['template', 'stacked', 'photo-first', 'editorial', 'photo-left', 'poster'],
     backdrop: ['template', 'solid', 'gradient', 'spotlight', 'mesh', 'grid', 'dots', 'paper'],
     border: ['none', 'line', 'double'],
     photoFrame: ['template', 'none', 'line', 'mat'],
@@ -594,7 +594,7 @@
 
   // Every selected view is visible. Compact frames use a horizontal filmstrip;
   // taller frames reserve a bottom strip while keeping the primary frame draggable.
-  function photoGallery(ctx, state, assets, frame) {
+  function photoGallery(ctx, state, assets, frame, includeBadge = true) {
     const supplied = Array.isArray(assets.photos) ? assets.photos.filter(Boolean).slice(0, 3) : [];
     const primary = assets.photo || supplied[0];
     const extra = supplied.filter(image => image !== primary).slice(0, 2);
@@ -615,7 +615,7 @@
       }
     }
     const photoScale = photo(ctx, state, primary, main, true);
-    badge(ctx, state, main);
+    if (includeBadge) badge(ctx, state, main);
     const neutral = { ...state, photo: { ...state.photo, zoom: 1, x: 50, y: 50, rotation: 0, flip: false, warmth: 0, blur: 0 } };
     extra.forEach((image, index) => photo(ctx, neutral, image, secondary[index]));
     return { photoRect: main, photoRects: [main, ...secondary], photoScale };
@@ -718,6 +718,52 @@
     const upper = state.design?.titleCase ? state.design.titleCase === 'upper' : (tplCase ? tplCase === 'upper' : defaultUpper);
     return upper ? state.title.toLocaleUpperCase('ru-RU') : state.title;
   }
+  // Full-bleed covers share the regular photo crop, export and canvas hit targets.
+  function posterLayout(ctx, state, assets, height) {
+    const hitAreas = [];
+    const top = state.showBrand ? 102 : 48;
+    const footer = (state.description ? 82 : 0) + (state.features.length ? 80 : 0) +
+      (state.showPrice ? (state.oldPrice === null ? 90 : 116) : 0);
+    // Keep additional photos above the price and features instead of covering the strip.
+    const galleryHeight = assets.photos?.length > 1 && footer ? height - footer - 48 : height;
+    const gallery = photoGallery(ctx, state, assets, { x: 0, y: 0, width: 900, height: galleryHeight }, false);
+    const wash = ctx.createLinearGradient(0, 0, 0, height);
+    wash.addColorStop(0, rgba(state.background, .98));
+    wash.addColorStop(top / height, rgba(state.background, .88));
+    wash.addColorStop((top + 158) / height, rgba(state.background, .73));
+    wash.addColorStop((top + 295) / height, rgba(state.background, 0));
+    wash.addColorStop(1 - (footer + 144) / height, rgba(state.background, 0));
+    wash.addColorStop(1 - footer / height, rgba(state.background, footer > 140 ? .91 : .38));
+    wash.addColorStop(1, rgba(state.background, .88));
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, 900, height);
+    brand(ctx, state, assets);
+    const caption = { x: 48, y: top, width: 804, height: 64 };
+    const subtitle = fitText(ctx, { ...state, font: 'golos' }, state.subtitle, caption, { size: 30, weight: 500 });
+    if (subtitle.height) hitAreas.push({ field: 'product-subtitle', ...caption, height: subtitle.height });
+    const heading = { x: 40, y: top + subtitle.height + 8, width: 820, height: 170 };
+    const title = fitText(ctx, state, titleText(state), heading, { size: 148, spacing: 1.09, weight: titleWeight(state, 500) });
+    hitAreas.push({ field: 'product-name', ...heading, height: title.height });
+    badge(ctx, state, { x: 30, y: heading.y + title.height, width: 840 });
+    let y = height - 38 - footer;
+    if (state.description) {
+      const rect = { x: 44, y, width: 812, height: 74 };
+      const { fontSize } = fitText(ctx, state, state.description, rect, { size: 24, weight: 500 });
+      hitAreas.push({ field: 'product-description', ...rect, fontSize });
+      y += 82;
+    }
+    if (state.features.length) {
+      features(ctx, state, { x: 44, y, width: 812, height: 68 }, false, hitAreas);
+      y += 80;
+    }
+    if (state.showPrice) {
+      const rect = { x: 44, y, width: state.price === null || state.price >= 1000000 ? 510 : 318, height: height - 38 - y };
+      price(ctx, { ...state, font: 'golos' }, rect, { size: 52 });
+      hitAreas.push({ field: 'product-price', ...rect });
+    }
+    return { ...gallery, hitAreas, titleFontSize: title.fontSize };
+  }
+
   function stackedLayout(ctx, state, assets, height, photoFirst = false) {
     const hitAreas = [];
     const isSquare = height === 900, isStory = height === 1600;
@@ -951,9 +997,10 @@
     ctx.clearRect(0, 0, format.width, format.height);
     ctx.save();
     background(ctx, state, format.height);
-    brand(ctx, state, assets);
     const composition = state.design?.layout || templates[state.template].layout || (state.template === 'editorial' ? 'editorial' : 'stacked');
-    const layout = state.purpose === 'cover'
+    const poster = state.purpose === 'cover' && composition === 'poster';
+    if (!poster) brand(ctx, state, assets);
+    const layout = poster ? posterLayout(ctx, state, assets, format.height) : state.purpose === 'cover'
       ? (['editorial', 'photo-left'].includes(composition)
         ? editorialLayout(ctx, state, assets, format.height, composition === 'photo-left')
         : stackedLayout(ctx, state, assets, format.height, composition === 'photo-first'))

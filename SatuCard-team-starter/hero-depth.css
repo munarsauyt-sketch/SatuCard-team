@@ -62,23 +62,6 @@ html[data-theme=dark] .preview-home {
   --hero-dock-active-fg: #141418;
 }
 
-.hero-studio-backdrop {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: clamp(640px, 94svh, 900px);
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(ellipse 56% 62% at 68% 46%, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 239, 0.72) 48%, rgba(235, 231, 223, 0) 84%),
-    linear-gradient(180deg, #f3f1ec 0%, #f7f5f0 68%, transparent 100%);
-}
-
-html[data-theme=dark] .hero-studio-backdrop {
-  background:
-    radial-gradient(ellipse 52% 58% at 68% 46%, rgba(120, 128, 152, 0.18) 0%, rgba(36, 40, 50, 0.24) 48%, transparent 82%),
-    linear-gradient(180deg, #13151a 0%, #101116 68%, transparent 100%);
-}
-
 .preview-home .cover-spread {
   position: relative;
   z-index: 1;

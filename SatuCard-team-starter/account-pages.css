@@ -686,3 +686,9 @@ html[data-theme=dark] .account-page {
   .project-skeletons > span { animation: none; }
   .product-ui.dashboard-page .my-cards-grid > article:hover { transform: none; }
 }
+
+.shared-purchase > .button { width:100%; margin-top:14px; justify-content:center; text-align:center }
+.shared-card-layout > .shared-purchase { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.shared-card-layout > .shared-purchase :is(.shared-price-block,.button) { margin:0 }
+.shared-card-layout > .shared-purchase .button { flex:1 1 210px; font-size:14px; padding-inline:12px }
+#billing-requisites[hidden] { display:none }

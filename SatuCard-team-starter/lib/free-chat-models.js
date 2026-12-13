@@ -1,10 +1,9 @@
 import { postProviderJson, providerMessages } from './provider-http.js';
 
-// Verified 0-cost free models on the upstream gateway (all other free/* slugs currently return HTTP 402).
+// Explicit preview allowlist. Gateway pricing and availability can change.
 export const FREE_CHAT_DEFAULT_MODEL = 'free/deepseek-v4.1-flash';
 export const FREE_CHAT_CATALOG = Object.freeze([
   { id: 'free/deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash' },
-  { id: 'free/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
   { id: 'free/gpt-6-luna', label: 'GPT-6 Luna (Базовая)' },
   { id: 'free/qwen-3.8-max', label: 'Qwen 3.8 Max' },
   { id: 'free/deepseek-v4-pro-0813', label: 'DeepSeek V4 Pro' },
@@ -29,7 +28,7 @@ export function freeChatModelLabel(id) {
 }
 
 export function configuredFreeChat(env = process.env) {
-  if (env.SAI_FREE_MODELS_ENABLED === 'false') return null;
+  if (env.VERCEL_ENV !== 'preview' || env.SAI_FREE_MODELS_ENABLED === 'false') return null;
   const key = env.APINEX_API_KEY?.trim();
   if (!key) return null;
   return { key };

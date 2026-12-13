@@ -1,5 +1,4 @@
 import { SUPPORT } from './support.js';
-import { TRANSFER_CARD, TRANSFER_CARD_DISPLAY } from './payment-requisites.js';
 import { ACCESS_DAYS, BILLING_PLANS, YEARLY_BILLING_PLANS } from './billing-plans.js';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +13,8 @@ let pendingCreate = null;
 let generation = 0;
 let accountId;
 let availablePlans = [];
+let pendingOrders = [];
+let transferCard = '';
 let orderingAvailable = false;
 let transferState = 'loading';
 const catalogPlans = [...BILLING_PLANS, ...YEARLY_BILLING_PLANS];
@@ -24,12 +25,19 @@ function renderTransfer() {
   $('billing-transfer-amount').textContent = plan ? money(plan.priceKzt) : '—';
   $('billing-transfer-period').textContent = plan ? (plan.months === 12 ? 'За год · новый лимит каждый месяц' : 'За ' + (plan.days || ACCESS_DAYS) + ' дней') : '';
   const supported = availablePlans.some(item => item.id === planId);
-  $('billing-create').hidden = !orderingAvailable || !supported;
+  const pending = pendingOrders.find(order => order.planId === planId);
+  const payable = orderingAvailable && supported && pending && pending.amountKzt === plan.priceKzt && transferCard;
+  $('billing-requisites').hidden = !payable;
+  $('billing-amount-label').textContent = payable ? 'Сумма перевода' : 'Стоимость тарифа';
+  $('billing-transfer-card').value = payable ? transferCard : '';
+  $('billing-copy-status').textContent = '';
+  $('billing-create').hidden = !orderingAvailable || !supported || Boolean(pending);
   $('billing-transfer-note').textContent = transferState === 'loading'
     ? 'Проверяем доступность оплаты. Пока не переводите деньги.'
     : transferState === 'error' ? 'Не удалось проверить доступность оплаты. Пока не переводите деньги; повторите проверку.'
     : !orderingAvailable ? ''
     : !supported ? 'Этот тариф пока недоступен для покупки. Выберите другой тариф. Пока не переводите деньги.'
+    : pending ? (payable ? '' : 'Уточните оплату в поддержке по заявке.')
     : 'Сначала создайте заявку, затем переведите сумму, указанную в ней.';
   $('billing-transfer-note').hidden = !$('billing-transfer-note').textContent;
 }
@@ -89,13 +97,26 @@ async function request(path = '', body) {
 async function update(body, onSuccess) {
   if (busy) return;
   busy = true;
+  const version = ++generation;
+  orderingAvailable = false;
+  transferState = 'loading';
+  renderTransfer();
   document.querySelectorAll('.billing-panel button').forEach(control => { control.disabled = true; });
   status.textContent = 'Обновляем данные…'; status.dataset.state = 'loading';
   try {
     await request('', body);
+    if (version !== generation) return;
     onSuccess?.();
     await refresh();
-  } catch (error) { status.textContent = error.message; status.dataset.state = 'error'; }
+  } catch (error) {
+    if (version !== generation) return;
+    transferState = 'error';
+    renderTransfer();
+    $('billing-orders').replaceChildren();
+    status.textContent = error.message;
+    status.dataset.state = 'error';
+    if ($('billing-retry')) $('billing-retry').hidden = false;
+  }
   finally { busy = false; document.querySelectorAll('.billing-panel button').forEach(control => { control.disabled = false; }); }
 }
 
@@ -161,9 +182,14 @@ function orderRow(order, payment, isAdmin) {
   }
   const actions = element('div');
   actions.className = 'billing-order-actions';
-  row.append(element('p', 'Карта для перевода: ' + TRANSFER_CARD_DISPLAY),
-    element('p', 'Переведите ' + money(order.amountKzt) + '. В сообщении к переводу обязательно укажите email вашего аккаунта SatuCard. Подключим тариф в течение 48 часов после перевода и проверки поступления. При задержке или для запроса возврата обратитесь в поддержку по этой заявке.'));
-  if (payment.checkoutUrl) actions.append(link('Открыть страницу оплаты', payment.checkoutUrl, 'button button-orange'));
+  if (orderingAvailable && !order.retired && availablePlans.some(plan => plan.id === order.planId && plan.priceKzt === order.amountKzt)) {
+    actions.append(button('К заявке', () => {
+      $('billing-plan').value = order.planId;
+      $('billing-plan').dispatchEvent(new Event('change'));
+      $('billing-plan').focus();
+    }));
+    if (payment?.checkoutUrl) actions.append(link('Открыть страницу оплаты', payment.checkoutUrl, 'button button-orange'));
+  }
   const subject = 'Заявка SatuCard ' + order.id;
   actions.append(link('Уточнить оплату в поддержке', 'mailto:' + SUPPORT.emails[0] + '?subject=' + encodeURIComponent(subject)),
     button('Отменить заявку', () => update({ action: 'cancel', orderId: order.id })));
@@ -179,6 +205,10 @@ async function refresh() {
   if ($('billing-retry')) { $('billing-retry').hidden = true; $('billing-retry').disabled = true; }
   status.dataset.state = 'loading';
   orderingAvailable = false;
+  pendingOrders = [];
+  transferCard = '';
+  $('billing-orders').replaceChildren();
+  $('billing-admin-orders').replaceChildren();
   transferState = 'loading';
   renderTransfer();
   try {
@@ -206,7 +236,9 @@ async function refresh() {
     const modelItems = [...activeBenefits, ...data.models.map(model => element('li', model.label))];
     $('billing-models').hidden = !modelItems.length;
     $('billing-model-list').replaceChildren(...modelItems);
-    orderingAvailable = data.ready === true && data.ordering === true;
+    orderingAvailable = Boolean(accountId) && data.ready === true && data.ordering === true;
+    pendingOrders = data.orders.filter(order => order.status === 'pending' && !order.retired);
+    transferCard = data.payment?.transferCard || '';
     transferState = 'ready';
     availablePlans = Array.isArray(data.plans) ? data.plans : [];
     const select = $('billing-plan');
@@ -288,14 +320,14 @@ $('billing-retry')?.addEventListener('click', refresh);
 $('billing-create').addEventListener('submit', event => {
   event.preventDefault();
   const planId = $('billing-plan').value;
-  if (busy || !orderingAvailable || !planId || !availablePlans.some(plan => plan.id === planId)) return;
+  if (busy || !orderingAvailable || pendingOrders.some(order => order.planId === planId) || !planId || !availablePlans.some(plan => plan.id === planId)) return;
   if (pendingCreate?.planId !== planId) pendingCreate = { action: 'create', planId, requestId: crypto.randomUUID() };
   update(pendingCreate, () => { pendingCreate = null; });
 });
-$('billing-transfer-card').value = TRANSFER_CARD_DISPLAY;
 $('billing-copy-card').addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(TRANSFER_CARD);
+    if ($('billing-requisites').hidden || !transferCard) return;
+    await navigator.clipboard.writeText(transferCard.replace(/\s/g, ''));
     $('billing-copy-status').textContent = 'Номер карты скопирован.';
   } catch {
     $('billing-copy-status').textContent = 'Не удалось скопировать. Выделите номер карты и скопируйте вручную.';

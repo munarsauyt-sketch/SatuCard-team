@@ -24,10 +24,10 @@ const sampleRequest = {
   schema: { type: 'object', required: ['reply', 'proposal'] }
 };
 
-test('free chat catalog includes all 9 verified 0-cost models and excludes 402 subscription-locked slugs', () => {
-  assert.equal(FREE_CHAT_MODELS.length, 9);
+test('free chat catalog includes 8 preview models and excludes 402 subscription-locked slugs', () => {
+  assert.equal(FREE_CHAT_MODELS.length, 8);
   assert.equal(FREE_CHAT_DEFAULT_MODEL, 'free/deepseek-v4.1-flash');
-  assert.ok(FREE_CHAT_MODELS.includes('free/gemini-4-hydrogen'));
+  assert.ok(!FREE_CHAT_MODELS.includes('free/gemini-4-hydrogen'));
   assert.ok(FREE_CHAT_MODELS.includes('free/qwen-3.8-max'));
   assert.ok(!FREE_CHAT_MODELS.includes('free/hy4-flash'), '402 subscription-only model must not be listed');
   assert.ok(!FREE_CHAT_MODELS.includes('free/claude-sonnet-4.6'), '402 subscription-only model must not be listed');
@@ -115,6 +115,14 @@ test('api/chat serves free models without exposing APInex branding while keeping
   delete process.env.SUPABASE_URL;
   delete process.env.SUPABASE_SECRET_KEY;
 
+  for (const env of ['production', 'development', '']) {
+    process.env.VERCEL_ENV = env;
+    const status = await chatStatus(new Request('https://satucard.test/api/chat'));
+    assert.equal((await status.json()).hasAccess, false);
+    const guest = await chatPost(new Request('https://satucard.test/api/chat', { method: 'POST', body: '{}' }));
+    assert.equal(guest.status, 503);
+  }
+  process.env.VERCEL_ENV = 'preview';
   const getRes = await chatStatus(new Request('https://satucard.test/api/chat'));
   assert.equal(getRes.status, 200);
   const getText = await getRes.text();
@@ -123,7 +131,7 @@ test('api/chat serves free models without exposing APInex branding while keeping
   assert.equal(getJson.available, true);
   assert.equal(getJson.hasAccess, true);
   assert.equal(getJson.freeChat, true);
-  assert.equal(getJson.models.length, 9);
+  assert.equal(getJson.models.length, 8);
   assert.equal(getJson.defaultModel.id, 'free/deepseek-v4.1-flash');
 
   // Guest POST to a free model succeeds and never leaks vendor name

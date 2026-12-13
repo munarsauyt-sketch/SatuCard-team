@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const profile = await auth.getProfile();
     $('setup-email').textContent = session.user.email;
     if (profile.profile_completed_at) {
+      document.querySelector('.auth-card-top .account-kicker').textContent = 'Ваш профиль';
       $('first-name').value = profile.first_name || '';
       $('last-name').value = profile.last_name || '';
       $('profile-setup-title').textContent = 'Как к вам обращаться?';

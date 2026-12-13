@@ -92,7 +92,7 @@ window.SATUCARD_INIT_PAGE_MOTION = ({makeSpring, stepSpring, wake, mountedCompon
     function renderResults(query = '') {
       const q = query.trim().toLowerCase();
       filtered = q
-        ? entries.filter(e => e.label.toLowerCase().includes(q) || e.description.toLowerCase().includes(q) || e.key.includes(q))
+        ? entries.filter(e => e.label.toLowerCase().includes(q) || e.description.toLowerCase().includes(q) || window.SATUCARD_LANGUAGE?.text?.(e.description)?.toLowerCase().includes(q) || e.key.includes(q))
         : entries;
       activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
       dropdown.innerHTML = '';

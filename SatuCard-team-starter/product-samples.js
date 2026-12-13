@@ -76,3 +76,22 @@ window.SATUCARD_SAMPLE_DIGESTS = {
   "2f9cbc1e4c4535dad8d86efbe87f1c7b9158d3ff4eac8d45908257a76ea0ad83": "matcha_set",
   "e082b039260eaba9e767665078b386887afa1477981381fe744e4aae13dec9af": "pop_speaker"
 };
+
+// Optional display presets. Real seller projects never inherit sample fields.
+window.SATUCARD_POSTERS = {
+  perfume: { title: 'Atelier', subtitle: 'ПАРФЮМ    /    100 МЛ', template: 'studio', font: 'noto', background: '#fae5c8', textColor: '#412412', accent: '#412412' },
+  dark_headphones: { title: 'Pulse', subtitle: 'НАУШНИКИ    /    36 Ч', template: 'noir', font: 'golos', background: '#102732', textColor: '#f5faf9', accent: '#ceebf8' },
+  matcha_set: { title: 'Матча', subtitle: 'НАБОР ДЛЯ ЧАЯ', template: 'matcha', font: 'noto', background: '#dae6bd', textColor: '#2d4922', accent: '#2d4922' },
+  lavender_cream: { title: 'Bloom', subtitle: 'КРЕМ ДЛЯ ЛИЦА   /   50 МЛ', template: 'bloom', font: 'noto', background: '#ede1fa', textColor: '#452454', accent: '#633b78' },
+  bag: { title: 'Forma', subtitle: 'ГОРОДСКАЯ СУМКА', template: 'bold', font: 'golos', background: '#f5dd51', textColor: '#221c12', accent: '#191916' },
+  clay_candle: { title: 'Terra', subtitle: 'АРОМАСВЕЧА', template: 'linen', font: 'noto', background: '#f8c69c', textColor: '#562811', accent: '#8b391a' },
+  headphones: { title: 'Air', subtitle: 'БЕСПРОВОДНЫЕ НАУШНИКИ', template: 'minimal', font: 'golos', background: '#d8e7f7', textColor: '#1c3751', accent: '#1c3751' },
+  jewelry: { title: 'Luna', subtitle: 'КУЛОН С ЦЕПОЧКОЙ', template: 'noir', font: 'noto', background: '#3e281f', textColor: '#fff1cf', accent: '#ffe1a5' },
+  sneaker: { title: 'Daily', subtitle: 'КРОССОВКИ', template: 'accent', font: 'golos', background: '#ffe8dd', textColor: '#b73610', accent: '#b73610' }
+};
+window.SATUCARD_POSTER_SETTINGS = key => ({
+  ...window.SATUCARD_SAMPLES[key], ...window.SATUCARD_POSTERS[key],
+  textAlign: 'center', customColors: true, showBrand: false, badge: '', features: [],
+  photo: { fit: 'cover', radius: 0 },
+  design: { layout: 'poster', priceStyle: 'pill', photoFrame: 'none' }
+});

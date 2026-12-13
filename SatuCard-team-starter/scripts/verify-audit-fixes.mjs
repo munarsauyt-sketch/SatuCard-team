@@ -51,6 +51,60 @@ async function ready(page, name) {
 }
 
 try {
+  for (const width of [320, 390, 1440]) {
+    const { context, page, errors } = await fixture({ width, height: 844 }, width === 390 ? 'light' : 'dark', false, true);
+    try {
+      await ready(page, 'editor');
+      for (const lang of ['kk', 'ru']) {
+        await page.evaluate(lang => window.SATUCARD_LANGUAGE.setLanguage(lang), lang);
+        const trigger = page.locator('.canvas-tools-menu summary');
+        await trigger.click();
+        const menu = page.locator('.canvas-tools-menu .studio-canvas-tools');
+        await menu.waitFor();
+        const box = await menu.boundingBox();
+        assert.ok(box.x >= 0 && box.x + box.width <= width + 1, JSON.stringify({ width, lang, box }));
+        await page.screenshot({ path: resolve(output, 'tools-' + width + '-' + lang + '.png') });
+        await trigger.click();
+      }
+      await page.evaluate(() => {
+        const renderer = window.SATUCARD_RENDERER;
+        const render = renderer.render;
+        window.thumbPaints = 0;
+        renderer.render = function(canvas, ...args) {
+          if (canvas.closest('#template-grid')) window.thumbPaints++;
+          return render.call(this, canvas, ...args);
+        };
+      });
+      await page.locator('#tab-templates').click();
+      await page.locator('#template-grid').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => window.thumbPaints > 0, null, { timeout: 5000 });
+      await page.waitForTimeout(900);
+      const paints = await page.evaluate(() => window.thumbPaints);
+      assert.ok(paints <= 48, 'Unexpected thumbnail redraws: ' + paints);
+      await ready(page, 'examples');
+      await page.evaluate(() => window.SATUCARD_LANGUAGE.setLanguage('kk'));
+      assert.equal(await page.locator('[data-template-filter=all]').textContent(), 'Барлығы 24');
+      const select = await page.locator('#demo-product').boundingBox();
+      assert.ok(select.width >= 180 && select.x >= 0 && select.x + select.width <= width + 1, JSON.stringify(select));
+      await page.locator('#template-cmd-trigger').click();
+      await page.locator('.mk-cmd-item').first().waitFor();
+      await page.screenshot({ path: resolve(output, 'catalog-' + width + '.png') });
+      await page.keyboard.press('Escape');
+      await ready(page, 'profile');
+      await page.locator('#first-name:enabled').waitFor();
+      assert.equal(await page.locator('#save-profile').textContent(), 'Профильді сақтау');
+      await page.goto(origin + '/card.html?id=11111111-1111-4111-8111-111111111111');
+      const contact = page.locator('#card-whatsapp-link');
+      await contact.waitFor();
+      const bounds = await contact.boundingBox();
+      assert.ok(bounds.y + bounds.height <= 844, JSON.stringify(bounds));
+      await page.screenshot({ path: resolve(output, 'purchase-' + width + '.png') });
+      assert.deepEqual(errors, []);
+      const result = { scenario: 'menu-gallery-contact', width, paints, contactY: bounds.y, passed: true };
+      console.log(result);
+      results.push(result);
+    } finally { await context.close(); }
+  }
   for (const viewport of [{ width: 320, height: 740 }, { width: 700, height: 500 }]) for (const theme of ['dark', 'light']) {
     const app = await fixture(viewport, theme);
     try {

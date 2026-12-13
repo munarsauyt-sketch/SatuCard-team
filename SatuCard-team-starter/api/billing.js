@@ -35,9 +35,11 @@ export async function GET(request) {
     }
     if (!Array.isArray(data.orders) || !Array.isArray(data.scheduled)) throw new Error('Invalid billing status');
     const activeGrant = publicGrant(data.active);
+    const orders = data.orders.map(publicOrder);
+    const plans = publicPlans(data.annualReady === true);
     return accountJson({ ready: true, ordering: paymentRequestsEnabled(), isAdmin, fastToolbar: Boolean(isAdmin || activeGrant), active: activeGrant, scheduled: data.scheduled.map(publicGrant),
-      orders: data.orders.map(publicOrder), models: availableAiModels({ isAdmin, active: data.active }),
-      annualReady: data.annualReady === true, plans: publicPlans(data.annualReady === true), payment: paymentDetails() });
+      orders, models: availableAiModels({ isAdmin, active: data.active }),
+      annualReady: data.annualReady === true, plans, payment: paymentDetails(orders, plans) });
   } catch (error) { return accountFailure(error); }
 }
 

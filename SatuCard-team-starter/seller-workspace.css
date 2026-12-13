@@ -1,0 +1,221 @@
+/* Card workspace. The seller panel and inspector flank the same working canvas. */
+html body.studio-page .studio-main{width:calc(100% - 36px);max-width:1800px;padding:0 0 32px;margin:auto}
+html body.studio-page .studio-main .studio-project-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  min-height:0;height:auto;padding:11px 2px;margin:0;border:none;background:none;box-shadow:none;
+}
+body.studio-page .studio-project-title{display:flex;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+body.studio-page .studio-project-title .workspace-app-label,body.studio-page .studio-project-tools .history-tools:empty{display:none}
+html body.studio-page .studio-project-title h1{margin:0;font-weight:600;letter-spacing:-.045em;font-size:23px;line-height:1.2}
+body.studio-page .studio-project-title .draft-status{padding:4px 7px;font-size:11px;min-height:0;line-height:1.4}
+html body.studio-page .studio-project-tools,html body.studio-page .export-controls{gap:7px;align-items:center}
+html body.studio-page :is(.studio-project-tools,.studio-start) :is(button,select):not(#upload-own-photo){
+  border-radius:10px;min-height:38px;height:38px;padding-block:6px;font-size:13px;line-height:1.25;box-shadow:none
+}
+html body.studio-page .studio-project-tools button:not(#download-button){padding-inline:13px}
+html body.studio-page :is(#download-button,#seller-tool .studio-primary-button){background:var(--sc-action);color:var(--sc-on);border-color:transparent;box-shadow:none;border-radius:10px}
+html body.studio-page .studio-main .studio-start{
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px; min-height:0; margin:0 0 12px;padding:8px 10px;
+  background:var(--sc-pane);box-shadow:none;border:1px solid var(--sc-rule);border-radius:15px;
+}
+body.studio-page .studio-start label{margin-left:10px}
+html body.studio-page .studio-start #upload-own-photo{
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 1 296px;width:auto;min-width:0;
+  padding:5px 12px;height:46px;min-height:0;background:var(--sc-tint);border:1px dashed var(--sc-accent);
+  border-radius:10px;color:var(--sc-accent);box-shadow:none;
+}
+#upload-own-photo .motion-drop-core {width:26px;height:26px;min-width:26px;background:none}
+#upload-own-photo .motion-drop-copy {gap:1px;line-height:1.3;min-width:0}
+#upload-own-photo .motion-drop-copy strong {font-size:13px}
+#upload-own-photo .motion-drop-copy small {font-size:11px}
+html body.studio-page .studio-start #open-local-projects{margin-left:auto}
+html body.studio-page .studio-main .studio-layout {gap:12px;align-items:start;margin-top:0}
+html body.studio-page .studio-main :is(.motion-palette,#preview,#studio-settings,.studio-deck) {
+  background:var(--sc-pane);border:1px solid var(--sc-rule); border-radius:16px;box-shadow:none; min-width:0;
+}
+html body.studio-page .studio-main #preview {display:flex;flex-direction:column;min-height:0;height:auto}
+html body.studio-page #preview :is(.workspace-heading,.workspace-bottom-bar) {flex:none;min-height:46px;gap:6px;padding:6px 13px}
+html body.studio-page #preview-stage{
+  flex:none;min-height:0; height:clamp(350px,calc(100svh - 315px),920px);padding:10px;
+  background-color:var(--sc-soft);
+  background-image:radial-gradient(circle at center,color-mix(in srgb,var(--sc-muted) 17%,transparent) .8px,transparent 1px);
+  background-size:17px 17px;
+}
+body.studio-page #canvas-frame {box-shadow:0 5px 20px -8px #1e18104d;border-radius:6px}
+body.studio-page .workspace-heading .workspace-identity {min-width:0}
+body.studio-page #format-description {font-size:11px}
+html body.studio-page #preview .workspace-bottom-bar {padding:4px 12px;min-height:42px}
+body.studio-page #preview-hint {font-size:12px;line-height:1.3}
+html body.studio-page .studio-main .motion-palette {padding:12px;gap:10px}
+html body.studio-page .motion-palette .studio-tabs {padding:0;background:none}
+html body.studio-page .motion-palette .studio-tabs button {
+  margin:0; min-width:0; border-radius:10px; min-height:40px;font-weight:500;letter-spacing:-.015em;box-shadow:none;
+}
+html body.studio-page .motion-palette .studio-tabs button[aria-selected=true] {background:var(--sc-tint);color:var(--sc-accent);border-color:transparent}
+html body.studio-page .motion-palette-actions button {padding:6px 8px;min-height:35px;min-width:32px;height:36px;font-size:12px;border-radius:8px;line-height:1.2}
+html body.studio-page .motion-quick{border-top:1px solid var(--sc-rule);margin-top:12px;padding-top:8px}
+html body.studio-page .motion-quick summary{font-size:13px; color:var(--sc-fg);font-weight:550;list-style-position:inside}
+html body.studio-page .motion-quick-fields label{font-weight:500;gap:5px}
+html body.studio-page .motion-quick-fields :is(input,select) {border:1px solid var(--sc-rule);background-color:var(--sc-page);border-radius:9px;min-height:38px;height:38px}
+html body.studio-page #studio-settings .inspector-caption{min-height:46px;padding:9px 16px}
+html body.studio-page #studio-settings #editor-form {padding:15px}
+html body.studio-page #editor-form h2 {font-size:21px;letter-spacing:-.035em;margin:0}
+html body.studio-page #editor-form #drop-zone {min-height:126px;gap:6px;padding:12px;border-radius:13px}
+html body.studio-page #editor-form .studio-field :is(input:not([type=range]),select) {min-height:40px;border-radius:9px}
+body.studio-page #seller-actions {display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--sc-rule);padding-top:12px;margin:12px 0 0}
+body.studio-page #seller-actions button {
+  display:flex;align-items:center;justify-content:center;gap:8px; font:550 13px/1.25 var(--ui-font);text-align:left; padding:10px;
+  color:var(--sc-fg);background:var(--sc-pane);border:1px solid var(--sc-rule);border-radius:10px;min-height:42px;
+}
+body.studio-page #seller-actions button:hover {background:var(--sc-tint);border-color:var(--sc-accent)}
+#seller-actions svg {width:19px;height:19px;flex:none;stroke:var(--sc-accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#seller-tool {
+  color:var(--sc-fg);background:var(--sc-pane);border:1px solid var(--sc-rule);border-radius:21px;
+  width:min(450px,calc(100vw - 24px)); max-height:90dvh; padding:24px; overflow:auto;box-shadow:0 20px 80px #0003;
+}
+#seller-tool::backdrop{background:#13110e7a}
+#seller-tool h2 {font-size:24px;font-weight:600;line-height:1.13;letter-spacing:-.045em;margin:0 32px 10px 0}
+#seller-tool .seller-close {position:absolute;top:16px;right:16px;display:grid;place-items:center;background:var(--sc-soft);color:var(--sc-fg);border:none;font-size:21px;border-radius:50%;width:34px;height:34px}
+#seller-tool>p {font-size:14px;line-height:1.45;color:var(--sc-muted);margin:0 0 16px}
+#seller-tool form,#seller-tool .seller-fields{display:grid;gap:12px}
+#seller-tool label {display:grid;min-width:0;gap:5px;font-weight:500;line-height:1.4;font-size:13px}
+#seller-tool :is(input,select){width:100%;min-width:0;padding:9px 11px;min-height:42px;color:var(--sc-fg);font-size:16px;font-weight:400;background-color:var(--sc-page);border-radius:10px;border:1px solid var(--sc-rule)}
+#seller-tool .seller-preview {display:grid;gap:6px;font-size:14px;background:var(--sc-soft);padding:15px;border-radius:12px;line-height:1.4;overflow-wrap:anywhere}
+#seller-tool .seller-preview p {margin:0;display:flex;justify-content:space-between;gap:10px}
+#seller-tool .seller-preview strong {text-align:right;font-weight:550}
+#seller-tool .seller-preview [data-loss]{font-weight:600;border-top:1px solid var(--sc-rule);margin-top:4px;padding-top:9px;color:var(--ui-success)}
+#seller-tool .seller-preview [data-loss=true],#seller-tool [role=alert] {color:var(--ui-danger)}
+#seller-tool [role=alert]:empty {display:none}
+#seller-tool .seller-numbers {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+#seller-tool .seller-numbers label:first-child {grid-column:1/-1}
+@media(min-width:1101px) {
+  html body.product-ui.studio-page .studio-layout.has-motion-palette:not(.is-canvas-focus) {
+    grid-template-columns:clamp(246px,19.2vw,294px) minmax(0,1fr) clamp(304px,24vw,380px);
+    grid-template-areas:"palette canvas tools";
+  }
+  html body.studio-page .studio-main .studio-layout:not(.is-canvas-focus) :is(.motion-palette,#studio-settings){
+    min-height:0;height:clamp(440px,calc(100svh - 224px),1010px);max-height:none;
+    overflow:auto;scrollbar-width:thin;scroll-padding:12px;position:sticky;top:80px
+  }
+  html body.studio-page .studio-main .studio-layout:not(.is-canvas-focus) #preview {position:sticky;top:80px}
+  html body.studio-page .studio-layout:not(.is-canvas-focus) .motion-palette-top {display:grid;grid-template-columns:100%;gap:12px}
+  html body.studio-page .studio-layout:not(.is-canvas-focus) .motion-palette .studio-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  html body.studio-page .studio-layout:not(.is-canvas-focus) .studio-tabs button{justify-content:flex-start;padding:9px 7px;gap:7px;font-size:13px}
+  body.studio-page .motion-palette-actions{gap:4px;justify-content:space-between}
+  html body.studio-page .motion-palette-actions button{padding:4px 5px}
+  html body.studio-page .motion-palette-actions button .studio-icon{width:17px;height:17px}
+  body.studio-page .studio-layout:not(.is-canvas-focus) .motion-quick-fields{grid-template-columns:minmax(0,1fr) 52px;gap:11px}
+  body.studio-page .studio-layout:not(.is-canvas-focus) .motion-quick-fields label:nth-child(-n+2){grid-column:1/-1}
+  body.studio-page .studio-layout:not(.is-canvas-focus) #seller-actions {grid-template-columns:1fr}
+  body.studio-page .studio-layout:not(.is-canvas-focus) #seller-actions button {justify-content:flex-start}
+}
+@media(max-width:1100px) {
+  html body.studio-page .studio-main{width:calc(100% - 24px)}
+  html body.studio-page .studio-main .studio-layout.has-motion-palette:not(.is-canvas-focus) {grid-template-areas:"canvas" "palette" "tools"}
+  html body.studio-page .studio-main #preview {position:relative;inset:auto}
+  html body.studio-page .studio-main #preview-stage {height:clamp(300px,48svh,480px)}
+  html body.studio-page .studio-start label{display:none}
+  html body.studio-page .studio-start #upload-own-photo{flex:1}
+  body.studio-page #upload-own-photo .motion-drop-copy small{display:none}
+  html body.studio-page .studio-project-title h1 {font-size:19px}
+  body.studio-page .studio-main #studio-settings{height:auto;max-height:none;overflow:visible}
+  html body.studio-page .motion-palette-top {flex-wrap:wrap}
+}
+@media(max-width:800px) {
+  html body.studio-page .studio-project-tools{width:100%;justify-content:space-between}
+  html body.studio-page .studio-start #upload-own-photo {min-width:115px}
+  html body.studio-page .studio-start :is(#open-local-projects,#make-video-button){padding-inline:8px}
+}
+@media(max-width:650px) {
+  html body.studio-page .studio-main .studio-project-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:9px 0}
+  body.studio-page .studio-main .studio-project-tools{display:contents}
+  body.studio-page .studio-project-title{display:flex;flex-direction:column;align-items:start;gap:0}
+  body.studio-page .studio-project-title .draft-status{background:none;border:none;font-size:10px;line-height:1.3;padding:1px 0;box-shadow:none}
+  html body.studio-page .studio-project-tools .export-controls{display:flex;grid-column:1/-1;flex-wrap:nowrap;gap:5px;width:100%}
+  html body.studio-page .studio-project-tools .export-controls label {min-width:0;flex:1}
+  html body.studio-page .studio-project-tools .export-controls select {width:100%;min-width:0;padding:3px 16px 3px 7px;background-position:right 5px center;font-size:12px}
+  html body.studio-page .studio-project-tools .export-controls button{width:auto;flex:none;min-width:36px;gap:4px;padding-inline:9px;font-size:12px}
+  body.studio-page #copy-card-image span,body.studio-page #download-button svg{display:none}
+  html body.studio-page .studio-main .studio-start{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin-bottom:9px}
+  html body.studio-page .studio-main .studio-start :is(button,#quick-purpose,#upload-own-photo){
+    display:flex;width:100%;height:38px;min-width:0;align-items:center;justify-content:center;line-height:1.2;
+    font-size:12px;gap:4px;margin:0;padding:4px 8px;
+  }
+  html body.studio-page .studio-main .studio-start #quick-purpose {padding-right:16px}
+  #upload-own-photo .motion-drop-core{display:none}
+  body.studio-page #upload-own-photo .motion-drop-copy strong{font-size:12px}
+  html body.studio-page .studio-main .studio-layout {gap:9px}
+  html body.studio-page #preview .workspace-heading {display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:38px;padding:6px 10px}
+  body.studio-page .workspace-heading .workspace-identity {width:auto}
+  body.studio-page #preview-heading {font-size:13px}
+  body.studio-page #preview-stage {max-height:105vw}
+  html body.studio-page .studio-main .motion-palette{padding:8px}
+  html body.studio-page .motion-palette .studio-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+  html body.studio-page .motion-palette .studio-tabs button{flex-direction:column;padding:4px;font-size:11px;gap:3px}
+  body.studio-page .motion-palette-actions,.motion-palette-tabs {width:100%}
+  html body.studio-page .motion-palette-actions{justify-content:space-between;margin:4px 0 0}
+  html body.studio-page .motion-quick{margin:6px 0 0;padding-top:5px}
+  body.studio-page #seller-actions{margin-top:6px;padding-top:7px}
+  body.studio-page #seller-actions button{font-size:12px;padding:7px}
+  #seller-tool{padding:18px}
+}
+@media(max-width:369px){
+  html body.studio-page .studio-project-tools .export-controls button{padding-inline:6px;font-size:11px}
+  html body.studio-page .studio-project-tools .export-controls select{padding-left:4px;background-image:none;padding-right:0;font-size:11px}
+}
+/* Undo and redo are reparented when the palette mounts. */
+body.studio-page .studio-project-tools .history-tools:not(:has(button)){display:none}
+html body.studio-page main.studio-main#main{padding:0 0 32px;max-width:1800px}
+html body.studio-page .studio-start #upload-own-photo .motion-drop-copy{line-height:1.15;gap:1px;flex:1}
+html body.studio-page .studio-start #upload-own-photo .motion-drop-copy small{line-height:1.15;font-size:10px}
+html body.studio-page #upload-own-photo .motion-drop-core {height:25px;width:25px;flex:0 0 25px}
+@media(min-width:1101px){
+  html body.studio-page #main .studio-layout:not(.is-canvas-focus) .motion-palette-actions {display:grid;grid-template-columns:34px 34px minmax(0,1fr) 34px 34px;gap:3px}
+  html body.studio-page #main .motion-palette-actions button {font-size:11px;min-width:0;padding:4px;overflow-wrap:anywhere}
+  html body.studio-page #main .studio-project-bar .studio-project-title h1{font-size:22px;letter-spacing:-.04em}
+}
+@media(max-width:650px){
+  html body.studio-page #main .studio-project-bar .studio-project-title {display:flex;align-items:flex-start;flex-direction:column;gap:2px;min-width:0;justify-content:center}
+  html body.studio-page #main .studio-project-bar .studio-project-title h1 {font-size:18px;letter-spacing:-.04em}
+  html body.studio-page #main .studio-project-title #draft-status{padding:0;min-height:0;font-size:10px;box-shadow:none;border:0;background:transparent}
+  html body.studio-page #main .studio-project-bar .export-controls{display:grid;grid-template-columns:minmax(49px,1.45fr) minmax(38px,1fr) 36px auto 37px;gap:4px;padding:0}
+  html body.studio-page #main .export-controls :is(label,#export-format,#export-scale,#download-button,#copy-card-image,#download-set){
+    width:100%;min-width:0;max-width:100%;margin:0;
+  }
+  html body.studio-page #main .export-controls :is(#export-format,#export-scale) {padding:4px 14px 4px 5px;background-position:right 4px center;background-size:10px;font-size:12px}
+  html body.studio-page #main .export-controls :is(#download-button,#copy-card-image,#download-set) {font-size:12px;padding:3px 6px;justify-content:center}
+  html body.studio-page #main .studio-start :is(#upload-own-photo,#quick-purpose) {grid-column:auto}
+  html body.studio-page #main .studio-start #upload-own-photo{padding:3px;justify-content:center}
+  html body.studio-page #main #upload-own-photo .motion-drop-copy{align-items:center;text-align:center}
+  html body.studio-page #main #upload-own-photo .motion-drop-copy strong{font-size:11px}
+  html body.studio-page #main #upload-own-photo .motion-drop-core {display:none}
+  html body.studio-page #main #preview .workspace-heading .ft-header-controls {width:auto;margin:0}
+  html body.studio-page #main #preview .workspace-heading .workspace-identity{display:flex;gap:5px;flex-wrap:wrap}
+  html body.studio-page #main #preview .workspace-heading #format-description{font-size:10px}
+}
+@media(max-width:350px){
+  html body.studio-page #main .export-controls :is(#export-format,#export-scale){font-size:11px;background-image:none;padding-inline:4px}
+  html body.studio-page #main .export-controls #download-button {font-size:11px;padding:4px}
+}
+@media(max-width:650px){
+  html body.studio-page #main .studio-start #upload-own-photo,html body.studio-page #main .studio-start #quick-purpose{grid-column:1/-1}
+  html body.studio-page #main .studio-start #upload-own-photo {height:42px}
+  html body.studio-page #main .studio-start #upload-own-photo .motion-drop-copy {flex:none}
+  html body.studio-page #main .studio-start #upload-own-photo .motion-drop-copy strong{font-size:13px}
+  html body.studio-page #main .studio-start #upload-own-photo .motion-drop-core{display:grid}
+  html body.studio-page #main .studio-start #quick-purpose {font-size:13px}
+  html body.studio-page #main .studio-layout #preview-stage {height:clamp(264px,43svh,370px)}
+  html body.studio-page #main .motion-palette #seller-actions {margin-top:8px}
+}
+@media(max-width:1100px) {
+  html body.studio-page #main .motion-palette {display:flex;flex-direction:column;gap:4px}
+  html body.studio-page #main .motion-palette .motion-quick {order:1}
+}
+
+@media (max-width: 767px) {
+  html body.studio-page #main #preview .workspace-heading { position:relative }
+  html body.studio-page #main #preview .workspace-heading :is(.ft-header-controls,.canvas-tools-menu) { position:static }
+  html body.studio-page #main #preview .canvas-tools-menu .studio-canvas-tools {
+    box-sizing:border-box; inset:100% 6px auto auto; width:min(360px, calc(100% - 12px)); flex-wrap:wrap;
+  }
+}

@@ -17,15 +17,15 @@ export const newFonts = ['golos', 'noto', 'plex'];
 const enums = { template: ['studio', 'accent', 'minimal', 'noir', 'neon', 'editorial', 'bloom', 'bold', ...newTemplates], format: ['portrait', 'portrait34', 'square', 'story'], purpose: ['cover', 'advantages', 'dimensions', 'specifications', 'contents', 'instructions'], category: ['generic', 'electronics', 'clothing', 'beauty', 'home'], font: ['manrope', 'dejavu', ...newFonts], textAlign: ['left', 'center'] };
 const photoRanges = { zoom: [0.7, 2.5], x: [0, 100], y: [0, 100], rotation: [-180, 180], brightness: [50, 150], contrast: [50, 150], saturation: [0, 180], radius: [0, 50], warmth: [0, 60], blur: [0, 12] };
 const designOptions = {
-  layout: ['stacked', 'photo-first', 'editorial', 'photo-left'],
-  backdrop: ['solid', 'gradient', 'spotlight', 'grid', 'paper'],
+  layout: ['stacked', 'photo-first', 'editorial', 'photo-left', 'poster'],
+  backdrop: ['solid', 'gradient', 'spotlight', 'mesh', 'grid', 'dots', 'paper'],
   border: ['line', 'double'],
   photoFrame: ['none', 'line', 'mat'],
   shadow: ['none', 'soft', 'deep'],
   titleWeight: ['medium', 'bold', 'heavy'],
   titleCase: ['original', 'upper'],
-  featureStyle: ['plain', 'numbered', 'chips'],
-  priceStyle: ['plain', 'filled', 'outline']
+  featureStyle: ['plain', 'numbered', 'chips', 'accent'],
+  priceStyle: ['plain', 'filled', 'outline', 'pill']
 };
 function annotations(value) {
   if (!keys(value, ['lens', 'dimension', 'vertical', 'x', 'y', 'offset', 'span', 'label'])) return false;

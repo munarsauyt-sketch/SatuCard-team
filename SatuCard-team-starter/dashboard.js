@@ -28,7 +28,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!profile.profile_completed_at) { location.replace(auth.accountPage('profile.html', { registration: '1' })); return; }
     document.querySelector('#profile-title').textContent = profile.name;
     document.querySelector('#profile-email').textContent = profile.email;
-    document.querySelector('#profile-created').textContent = `В SatuCard с ${new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long' }).format(new Date(profile.created_at))}`;
+    const created = new Date(profile.created_at);
+    const updateCreated = () => {
+      const kk = document.documentElement.lang === 'kk';
+      const formatted = Number.isFinite(created.getTime()) ? new Intl.DateTimeFormat(kk ? 'kk-KZ' : 'ru-RU', { dateStyle: 'long' }).format(created) : '';
+      document.querySelector('#profile-created').textContent = formatted ? (kk ? 'Тіркелген күні — ' : 'В SatuCard с ') + formatted : '';
+    };
+    updateCreated();
+    document.addEventListener('satucard:language-change', updateCreated);
     document.querySelector('.profile-avatar').textContent = profile.name[0].toUpperCase();
   } catch (error) {
     if (['sign_in_required', 'mail_proof_required', 'email_unconfirmed'].includes(error.code)) { location.replace(auth.accountPage('auth.html', { verify: '1' })); return; }

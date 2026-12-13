@@ -35,8 +35,11 @@
       galleryRoot.append(article);
       cards.push(canvas);
     }
-    const all = document.querySelector('[data-template-filter="all"]');
-    if (all) all.textContent = 'Все ' + Object.keys(renderer.templates).length;
+    for (const item of galleryRoot.querySelectorAll('[data-template-item]')) {
+      if (!renderer.templateTone) continue;
+      const accent = item.dataset.category.split(' ').includes('expressive');
+      item.dataset.category = renderer.templateTone(item.dataset.templateItem) + (accent ? ' expressive' : '');
+    }
   }
   const galleryCards = cards.filter(canvas => canvas.closest('[data-template-item]'));
   const originalSamples = new Map(galleryCards.map(canvas => [canvas, canvas.dataset.photo]));
@@ -80,8 +83,13 @@
   }
   function updateCatalogStatus() {
     const status = document.getElementById('catalog-status'); if (!status) return;
+    const kk = window.SATUCARD_LANGUAGE?.getLanguage() === 'kk';
+    const all = document.querySelector('[data-template-filter="all"]');
+    if (all) all.textContent = (kk ? 'Барлығы ' : 'Все ') + galleryCards.length;
     const visible = document.querySelectorAll('[data-template-item]:not([hidden])').length;
-    status.textContent = `Шаблонов: ${visible} из ${galleryCards.length}. ${gallerySample === 'mixed' ? 'Разные товары' : 'Один товар: ' + samples[gallerySample].label}.`;
+    status.textContent = kk
+      ? 'Үлгілер: ' + visible + ' / ' + galleryCards.length + '. ' + (gallerySample === 'mixed' ? 'Әртүрлі тауарлар' : 'Бір тауар: ' + productSelector.selectedOptions[0].textContent) + '.'
+      : `Шаблонов: ${visible} из ${galleryCards.length}. ${gallerySample === 'mixed' ? 'Разные товары' : 'Один товар: ' + samples[gallerySample].label}.`;
     const empty = document.getElementById('catalog-empty');
     if (empty) empty.hidden = visible !== 0;
   }
@@ -105,6 +113,7 @@
       updateCatalogStatus();
     });
   });
+  document.addEventListener('satucard:language-change', updateCatalogStatus);
   productSelector?.addEventListener('change', updateGallery);
   // Browsers may restore a select after Back; keep the links and previews in sync.
   window.addEventListener('pageshow', updateGallery);

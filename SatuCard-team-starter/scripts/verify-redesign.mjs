@@ -224,7 +224,11 @@ try {
       }
       if (name === 'editor') await page.locator('#editor-form[data-editor-ready=true]').waitFor();
       if (name === 'video') await page.locator('body[data-ready=true]').waitFor();
-      if (name === 'index') await page.locator('#cover-png:enabled').waitFor();
+      if (name === 'index') {
+        await page.locator('#quick-png:enabled').waitFor();
+        await page.locator('[data-poster="perfume"] canvas').waitFor();
+        assert.equal(await page.locator('.hero-3d-canvas').count(), 0);
+      }
       if (name === 'dashboard') await page.locator('.dashboard-main[data-state=empty]').waitFor();
       results.push({ ...await inspect(page, name, width, theme), errors: [...fixture.errors], consoleErrors: [...fixture.responses] });
       console.log(`${name} ${theme} ${width}: width=${results.at(-1).scrollWidth}, overflow=${results.at(-1).overflow.length}, errors=${fixture.errors.length}`);
@@ -242,7 +246,7 @@ try {
         interactions.push(`index ${width} ${theme}: invalid photo, invalid price and recovery`);
       }
       if (name === 'editor') {
-        const rail = await page.locator('.studio-command-rail').boundingBox();
+        const rail = await page.locator('.motion-palette').boundingBox();
         const tabs = await page.locator('.studio-tabs').boundingBox();
         assert.ok(tabs.y >= rail.y && tabs.y + tabs.height <= rail.y + rail.height + 1, 'Tabs must remain inside the tool rail');
         for (const tab of ['content', 'design', 'templates', 'photo']) {

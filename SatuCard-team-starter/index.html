@@ -24,7 +24,7 @@
   <script src="studio-project.js?v=studio-refresh-1" defer></script>
   <script src="home-export.js" defer></script>
   <script src="home-studio.js?v=quick-studio" defer></script>
-  <script src="showcase.js" data-hero-module="hero-3d.js" defer></script>
+  <script src="showcase.js" defer></script>
   <script src="intro.js?v=20261030" defer></script>
   <script src="interface-language.js?v=quick-studio" defer></script>
   <link rel="stylesheet" href="folio.css">
@@ -36,6 +36,8 @@
   <link rel="stylesheet" href="motion-kit.css">
   <script src="motion-kit.js" defer></script>
   <link rel="stylesheet" href="logo-wordmark.css?v=3">
+  <link rel="stylesheet" href="studio-system.css">
+  <link rel="stylesheet" href="storefront.css">
 </head>
 <body class="product-ui preview-home">
 <a class="skip-link" href="#main">К содержимому</a>
@@ -48,39 +50,52 @@
 </div></header>
 <main id="main">
   <section class="mark-hero" aria-labelledby="home-title">
-    <div class="hero-studio-backdrop" aria-hidden="true"></div>
     <div class="container cover-spread">
+      <div class="hero-studio-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 660" preserveAspectRatio="none" fill="none" stroke="currentColor">
+          <g transform="rotate(-18 1020 340)">
+            <ellipse cx="1020" cy="340" rx="567" ry="246"/>
+            <ellipse cx="1020" cy="340" rx="580" ry="259" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <ellipse cx="1020" cy="340" rx="425" ry="322"/>
+          </g>
+          <path d="M-80 528C238 826 1044 422 1590 -140 M-70 212C215 -95 1069 51 1570 657"/>
+          <path d="M-70 198C215 -109 1069 37 1570 643" stroke-dasharray="1 7" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div class="cover-copy">
-        <h1 id="home-title">Карточка товара из вашего фото</h1>
-        <p>Добавьте название и цену в тенге, выберите оформление и скачайте PNG</p>
+        <p class="cover-kicker"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17M7.4.9l9.2 22.2M.9 16.6 23.1 7.4m-22.2 0 22.2 9.2M7.4 23.1 16.6.9"/></svg><span>Студия для продавцов</span></p>
+        <h1 id="home-title"><span>Карточка товара</span> <em>из вашего фото</em></h1>
+        <p>Добавьте название и цену в тенге. Подготовьте карточку для Kaspi, Instagram и WhatsApp.</p>
         <div class="cover-actions">
-          <a class="button cover-primary" id="hero-create-cta" href="#quick-start"><span>Создать карточку</span></a>
+          <a class="button cover-primary" id="hero-create-cta" href="#quick-start"><span>Создать карточку</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <small class="cover-perks"><span>Бесплатно</span><span>Без водяных знаков</span></small>
+      </div>
+      <div class="poster-shelf">
+        <div class="poster-stack">
+          <a data-poster="dark_headphones" data-slot="-1" href="editor.html?style=noir&amp;photo=dark_headphones&amp;layout=poster" aria-label="Открыть обложку с наушниками"><img src="assets/images/dark_headphones.jpg" width="900" height="1125" alt=""><canvas hidden></canvas></a>
+          <a data-poster="perfume" data-slot="0" href="editor.html?style=studio&amp;photo=perfume&amp;layout=poster" aria-label="Открыть обложку с парфюмом"><img src="assets/images/perfume.jpg" width="900" height="1125" alt=""><canvas hidden></canvas></a>
+          <a data-poster="matcha_set" data-slot="1" href="editor.html?style=matcha&amp;photo=matcha_set&amp;layout=poster" aria-label="Открыть обложку с матча"><img src="assets/images/matcha_set.jpg" width="900" height="1125" alt=""><canvas hidden></canvas></a>
+        </div>
+        <div class="poster-controls" hidden>
+          <button type="button" data-turn="-1" aria-label="Предыдущая обложка"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7 7-7-7 7-7"/></svg></button>
+          <span role="status" data-product-label></span>
+          <button type="button" data-turn="1" aria-label="Следующая обложка"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
-      <figure class="cover-frame" data-hero-stage="idle" data-hero-mode="2d">
-        <div class="hero-stage">
-          <div class="hero-3d-viewport" id="hero-3d-viewport" hidden></div>
-          <div class="hero-card-rig" id="hero-card-rig">
-            <div class="hero-card-shadow" id="hero-card-shadow" aria-hidden="true"></div>
-            <div class="hero-card-surface" id="hero-card-surface">
-              <img id="cover-photo" src="assets/images/perfume.jpg" width="1200" height="1500" alt="Флакон парфюма Atelier 100 мл на каменном подиуме" fetchpriority="high">
-              <canvas id="cover-card" role="img" aria-label="Карточка товара «Парфюм Atelier 100 мл» — 21 500 ₸" hidden></canvas>
-            </div>
-          </div>
-        </div>
-        <figcaption class="hero-style-dock">
-          <div class="hero-style-bar" role="group" aria-label="Выбор стиля карточки" hidden>
-            <button type="button" data-cover-style="studio" aria-pressed="true"><i class="swatch-studio" aria-hidden="true"></i><span>Студия</span></button>
-            <button type="button" data-cover-style="noir" aria-pressed="false"><i class="swatch-noir" aria-hidden="true"></i><span>Нуар</span></button>
-            <button type="button" data-cover-style="bold" aria-pressed="false"><i class="swatch-bold" aria-hidden="true"></i><span>Постер</span></button>
-            <span class="hero-dock-divider" id="hero-dock-divider" aria-hidden="true" hidden></span>
-            <button type="button" id="hero-explode-toggle" class="hero-explode-btn" data-cover-explode aria-pressed="false" hidden><svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.4 15.4 6 9 9.6 2.6 6 9 2.4Z"/><path d="M2.6 9.3 9 12.9l6.4-3.6"/><path d="M2.6 12.6 9 16.2l6.4-3.6"/></svg><span>Слои 3D</span></button>
-          </div>
-          <p class="hero-3d-hint" id="hero-3d-hint" hidden>Потяните карточку для вращения · «Слои 3D» — разбор карточки</p>
-          <span id="cover-status" class="sr-only" role="status"></span>
-        </figcaption>
-      </figure>
     </div>
+
+    <section class="container niche-strip" aria-labelledby="niche-title">
+      <div><h2 id="niche-title">Что продаёте?</h2><a href="examples.html"><span>Все шаблоны</span> <span aria-hidden="true">↗</span></a></div>
+      <nav aria-labelledby="niche-title">
+        <a href="editor.html?style=bloom&amp;photo=lavender_cream&amp;niche=beauty"><img src="assets/images/lavender_cream.jpg" width="220" height="180" alt="" loading="lazy"><span>Красота</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="editor.html?style=bold&amp;photo=bag&amp;niche=accessory"><img src="assets/images/bag.jpg" width="220" height="180" alt="" loading="lazy"><span>Аксессуары</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="editor.html?style=linen&amp;photo=clay_candle&amp;niche=home"><img src="assets/images/clay_candle.jpg" width="220" height="180" alt="" loading="lazy"><span>Для дома</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="editor.html?style=minimal&amp;photo=headphones&amp;niche=electronics"><img src="assets/images/headphones.jpg" width="220" height="180" alt="" loading="lazy"><span>Электроника</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="editor.html?style=noir&amp;photo=jewelry&amp;niche=jewelry"><img src="assets/images/jewelry.jpg" width="220" height="180" alt="" loading="lazy"><span>Украшения</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="editor.html?style=accent&amp;photo=sneaker&amp;niche=shoes"><img src="assets/images/sneaker.jpg" width="220" height="180" alt="" loading="lazy"><span>Обувь</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </nav>
+    </section>
 
     <div class="container hero-workspace" id="quick-start" tabindex="-1">
       <div class="bench-intro">
@@ -143,77 +158,8 @@
     </div>
   </section>
 
-  <section class="container landing-tagline mk-tagline-with-fan" aria-labelledby="tagline-heading">
-    <div class="tagline-copy-col">
-      <span class="section-caption">Один рабочий процесс</span>
-      <h2 id="tagline-heading" class="tagline-statement" data-tagline-reveal data-product-label data-tagline-ru="Одно фото с телефона превращается в аккуратную карточку, комплект слайдов и короткий ролик для вашего магазина." data-tagline-kk="Телефондағы бір фото дүкеніңізге арналған ұқыпты карточкаға, слайдтар жинағына және қысқа бейнероликке айналады.">Одно фото с телефона превращается в аккуратную карточку, комплект слайдов и короткий ролик для вашего магазина.</h2>
-    </div>
-    <div class="mk-fan-stage" id="fan-deck" aria-label="Веер примеров карточек">
-      <a class="mk-fan-card" data-fan-template="studio" data-fan-photo="perfume" href="editor.html?style=studio&amp;photo=perfume">
-        <div class="mk-fan-card-head"><span class="mk-fan-card-num">01</span><span class="mk-fan-card-title">Студия</span></div>
-        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Студия"></canvas></div>
-      </a>
-      <a class="mk-fan-card" data-fan-template="noir" data-fan-photo="jewelry" href="editor.html?style=noir&amp;photo=jewelry">
-        <div class="mk-fan-card-head"><span class="mk-fan-card-num">02</span><span class="mk-fan-card-title">Нуар</span></div>
-        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Нуар"></canvas></div>
-      </a>
-      <a class="mk-fan-card" data-fan-template="bold" data-fan-photo="bag" href="editor.html?style=bold&amp;photo=bag">
-        <div class="mk-fan-card-head"><span class="mk-fan-card-num">03</span><span class="mk-fan-card-title">Постер</span></div>
-        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Постер"></canvas></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="container landing-benefits" aria-labelledby="benefits-title" data-reveal>
-    <div class="preview-section-heading">
-      <div>
-        <span class="section-caption">Возможности студии</span>
-        <h2 id="benefits-title">Всё для оформления товара в одном браузере</h2>
-        <p>Инструменты для продавцов в Казахстане без сложных программ и платных водяных знаков.</p>
-      </div>
-      <a class="text-link" href="editor.html">Открыть редактор <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="benefits-grid">
-      <article class="benefit-card benefit-card-wide">
-        <div class="benefit-head">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="16" rx="2"/><rect x="17" y="7" width="4" height="10" rx="1.5"/><path d="M6.5 9h4M6.5 13h2.5"/></svg></span>
-          <span class="benefit-index" aria-hidden="true">01</span>
-        </div>
-        <h3>Под форматы Kaspi, Instagram и WhatsApp</h3>
-        <p>Собирайте карточки 3:4, 4:5, 1:1 и 9:16 с ценой и скидкой в тенге, преимуществами и локальным удалением однотонного фона.</p>
-        <div class="benefit-meta"><span>3:4</span><span>4:5</span><span>1:1</span><span>9:16</span></div>
-      </article>
-
-      <article class="benefit-card">
-        <div class="benefit-head">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-          <span class="benefit-index" aria-hidden="true">02</span>
-        </div>
-        <h3>Экспорт 0 ₸ без водяных знаков</h3>
-        <p>Скачивайте готовые изображения в PNG, JPEG и WebP до 1800 × 3200 без регистрации. Все доступные шаблоны бесплатны.</p>
-      </article>
-
-      <article class="benefit-card">
-        <div class="benefit-head">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M15 9h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-8"/><path d="m7.5 10.5 3.5 2-3.5 2v-4Z"/></svg></span>
-          <span class="benefit-index" aria-hidden="true">03</span>
-        </div>
-        <h3>Комплект до 8 карточек и видео Full HD</h3>
-        <p>Делайте серию слайдов одного товара и переносите данные в видеостудию с экспортом MP4 1080×1920 прямо в браузере.</p>
-      </article>
-
-      <article class="benefit-card benefit-card-wide">
-        <div class="benefit-head">
-          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.1"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.31-1.31"/></svg></span>
-          <span class="benefit-index" aria-hidden="true">04</span>
-        </div>
-        <h3>Публикация по ссылке, QR и языки RU / KZ</h3>
-        <p>Делитесь страницей карточки с QR и ссылкой на магазин, храните черновик в файле .satucard.json или облаке, переключайте интерфейс на казахский.</p>
-        <div class="benefit-meta"><span>RU / KZ</span><span>QR SVG</span><span>.satucard.json</span></div>
-      </article>
-    </div>
-  </section>
-
+  <div class="storefront-lower">
+  <div class="print-field" aria-hidden="true" hidden></div>
   <section class="container preview-examples" aria-labelledby="example-title" data-reveal>
     <div class="preview-section-heading">
       <div>
@@ -320,6 +266,78 @@
     </div>
   </section>
 
+  <details class="container home-more"><summary>Все возможности студии</summary>
+  <section class="container landing-tagline mk-tagline-with-fan" aria-labelledby="tagline-heading">
+    <div class="tagline-copy-col">
+      <span class="section-caption">Один рабочий процесс</span>
+      <h2 id="tagline-heading" class="tagline-statement" data-tagline-reveal data-product-label data-tagline-ru="Одно фото с телефона превращается в аккуратную карточку, комплект слайдов и короткий ролик для вашего магазина." data-tagline-kk="Телефондағы бір фото дүкеніңізге арналған ұқыпты карточкаға, слайдтар жинағына және қысқа бейнероликке айналады.">Одно фото с телефона превращается в аккуратную карточку, комплект слайдов и короткий ролик для вашего магазина.</h2>
+    </div>
+    <div class="mk-fan-stage" id="fan-deck" aria-label="Веер примеров карточек">
+      <a class="mk-fan-card" data-fan-template="studio" data-fan-photo="perfume" href="editor.html?style=studio&amp;photo=perfume">
+        <div class="mk-fan-card-head"><span class="mk-fan-card-num">01</span><span class="mk-fan-card-title">Студия</span></div>
+        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Студия"></canvas></div>
+      </a>
+      <a class="mk-fan-card" data-fan-template="noir" data-fan-photo="jewelry" href="editor.html?style=noir&amp;photo=jewelry">
+        <div class="mk-fan-card-head"><span class="mk-fan-card-num">02</span><span class="mk-fan-card-title">Нуар</span></div>
+        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Нуар"></canvas></div>
+      </a>
+      <a class="mk-fan-card" data-fan-template="bold" data-fan-photo="bag" href="editor.html?style=bold&amp;photo=bag">
+        <div class="mk-fan-card-head"><span class="mk-fan-card-num">03</span><span class="mk-fan-card-title">Постер</span></div>
+        <div class="mk-fan-card-canvas-wrap"><canvas aria-label="Карточка в стиле Постер"></canvas></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="container landing-benefits" aria-labelledby="benefits-title" data-reveal>
+    <div class="preview-section-heading">
+      <div>
+        <span class="section-caption">Возможности студии</span>
+        <h2 id="benefits-title">Всё для оформления товара в одном браузере</h2>
+        <p>Инструменты для продавцов в Казахстане без сложных программ и платных водяных знаков.</p>
+      </div>
+      <a class="text-link" href="editor.html">Открыть редактор <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card benefit-card-wide">
+        <div class="benefit-head">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="11" height="16" rx="2"/><rect x="17" y="7" width="4" height="10" rx="1.5"/><path d="M6.5 9h4M6.5 13h2.5"/></svg></span>
+          <span class="benefit-index" aria-hidden="true">01</span>
+        </div>
+        <h3>Под форматы Kaspi, Instagram и WhatsApp</h3>
+        <p>Собирайте карточки 3:4, 4:5, 1:1 и 9:16 с ценой и скидкой в тенге, преимуществами и локальным удалением однотонного фона.</p>
+        <div class="benefit-meta"><span>3:4</span><span>4:5</span><span>1:1</span><span>9:16</span></div>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-head">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <span class="benefit-index" aria-hidden="true">02</span>
+        </div>
+        <h3>Экспорт 0 ₸ без водяных знаков</h3>
+        <p>Скачивайте готовые изображения в PNG, JPEG и WebP до 1800 × 3200 без регистрации. Все доступные шаблоны бесплатны.</p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-head">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M15 9h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-8"/><path d="m7.5 10.5 3.5 2-3.5 2v-4Z"/></svg></span>
+          <span class="benefit-index" aria-hidden="true">03</span>
+        </div>
+        <h3>Комплект до 8 карточек и видео Full HD</h3>
+        <p>Делайте серию слайдов одного товара и переносите данные в видеостудию с экспортом MP4 1080×1920 прямо в браузере.</p>
+      </article>
+
+      <article class="benefit-card benefit-card-wide">
+        <div class="benefit-head">
+          <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.1"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.31-1.31"/></svg></span>
+          <span class="benefit-index" aria-hidden="true">04</span>
+        </div>
+        <h3>Публикация по ссылке, QR и языки RU / KZ</h3>
+        <p>Делитесь страницей карточки с QR и ссылкой на магазин, храните черновик в файле .satucard.json или облаке, переключайте интерфейс на казахский.</p>
+        <div class="benefit-meta"><span>RU / KZ</span><span>QR SVG</span><span>.satucard.json</span></div>
+      </article>
+    </div>
+  </section>
+
   <section class="container landing-final-cta" aria-labelledby="final-cta-title" data-reveal>
     <div class="final-cta-card">
       <div class="final-cta-copy">
@@ -333,6 +351,8 @@
       </div>
     </div>
   </section>
+  </details>
+  </div>
 </main>
 <footer class="site-footer container">
   <a class="brand" href="index.html" aria-label="SatuCard — главная"><img class="brand-logo-icon brand-full-logo" src="assets/satucard-wordmark.svg?v=2" alt="SatuCard" width="158" height="51"><img class="brand-logo-icon brand-full-logo brand-logo-light" src="assets/satucard-logo-universal-header.webp" alt="SatuCard" width="158" height="52"></a>
