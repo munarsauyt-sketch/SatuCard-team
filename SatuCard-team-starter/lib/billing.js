@@ -71,7 +71,7 @@ export function paymentDetails(orders = [], plans = []) {
   } catch {}
   const pending = paymentRequestsEnabled() && orders.some(order => order.status === 'pending' &&
     plans.some(plan => plan.id === order.planId && plan.priceKzt === order.amountKzt));
-  return { checkoutUrl: pending ? checkoutUrl : null, support: SUPPORT, ...(pending ? { transferCard: TRANSFER_CARD_DISPLAY } : {}) };
+  return { checkoutUrl: pending ? checkoutUrl : null, support: SUPPORT, transferCard: TRANSFER_CARD_DISPLAY };
 }
 
 export const publicPlans = (annualReady = false) => [...BILLING_PLANS, ...(annualReady ? YEARLY_BILLING_PLANS : [])].map(({ id, name, priceKzt, models, includes, benefits, months }) =>

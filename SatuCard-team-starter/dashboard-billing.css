@@ -61,7 +61,7 @@
 #billing-transfer-period { flex-basis: 100%; color: var(--brand-muted); font-size: 12px; text-align: right; }
 .billing-transfer-card-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .billing-transfer-card-row input { flex: 1 1 210px; width: auto; font-size: 17px; font-weight: 650; letter-spacing: .04em; }
-.billing-transfer-steps { display: grid; gap: 10px; padding-left: 18px; margin-block: 16px; font-size: 12px; line-height: 1.65; color: var(--brand-muted); }
+.billing-transfer-steps:not([hidden]) { display: grid; gap: 10px; padding-left: 18px; margin-block: 16px; font-size: 12px; line-height: 1.65; color: var(--brand-muted); }
 .billing-transfer-steps strong { color: var(--brand-ink); }
 #billing-copy-status { margin: 6px 0; color: var(--brand-muted); font-size: 12px; }
 #billing-copy-status:empty { display: none; }

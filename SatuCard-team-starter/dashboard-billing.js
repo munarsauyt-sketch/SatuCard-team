@@ -27,9 +27,11 @@ function renderTransfer() {
   const supported = availablePlans.some(item => item.id === planId);
   const pending = pendingOrders.find(order => order.planId === planId);
   const payable = orderingAvailable && supported && pending && pending.amountKzt === plan.priceKzt && transferCard;
-  $('billing-requisites').hidden = !payable;
+  const showCard = transferState === 'ready' && accountId && transferCard;
+  $('billing-requisites').hidden = !showCard;
+  $('billing-transfer-steps').hidden = !payable;
   $('billing-amount-label').textContent = payable ? 'Сумма перевода' : 'Стоимость тарифа';
-  $('billing-transfer-card').value = payable ? transferCard : '';
+  $('billing-transfer-card').value = showCard ? transferCard : '';
   $('billing-copy-status').textContent = '';
   $('billing-create').hidden = !orderingAvailable || !supported || Boolean(pending);
   $('billing-transfer-note').textContent = transferState === 'loading'

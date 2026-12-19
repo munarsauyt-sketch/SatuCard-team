@@ -44,20 +44,22 @@
     <p id="billing-next" hidden></p>
     <section class="billing-transfer" aria-labelledby="billing-transfer-title">
       <h3 id="billing-transfer-title">Оплата выбранного тарифа</h3>
-      <div id="billing-requisites" hidden>
+      <div>
         <label class="billing-transfer-label" for="billing-plan">Тариф</label>
         <select id="billing-plan" form="billing-create" required></select>
         <div class="billing-transfer-total" aria-live="polite" aria-atomic="true">
           <span id="billing-amount-label">Стоимость тарифа</span><strong id="billing-transfer-amount">—</strong>
           <span id="billing-transfer-period"></span>
         </div>
+      </div>
+      <div id="billing-requisites" hidden>
         <label class="billing-transfer-label" for="billing-transfer-card">Карта для перевода</label>
         <div class="billing-transfer-card-row">
           <input id="billing-transfer-card" type="text" readonly spellcheck="false">
           <button id="billing-copy-card" type="button" class="button button-light">Скопировать</button>
         </div>
         <p id="billing-copy-status" role="status" aria-live="polite"></p>
-        <ol class="billing-transfer-steps">
+        <ol id="billing-transfer-steps" class="billing-transfer-steps" hidden>
           <li>Переведите сумму из заявки на эту карту.</li>
           <li><strong>В сообщении к переводу обязательно напишите email вашего аккаунта SatuCard.</strong> По нему мы найдём аккаунт и подключим тариф.</li>
           <li>После проверки поступления подключим доступ в течение 48 часов. Если в банке нет поля для сообщения, обратитесь в поддержку по оплате ниже.</li>

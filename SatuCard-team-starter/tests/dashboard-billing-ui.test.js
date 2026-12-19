@@ -40,14 +40,15 @@ async function setup({ plan = 'plus', ordering = false, orders = [], error = fal
   return { dom, w, $, posts, data, fail: () => { failing = true; } };
 }
 
-test('Plus from pricing shows 2990 KZT but hides recipient details when orders are closed', async () => {
+test('Plus from pricing shows 2990 KZT and recipient details when orders are closed', async () => {
   const app = await setup();
   try {
     assert.equal(app.$('billing-plan').value, 'plus');
     assert.equal(app.$('billing-transfer-amount').textContent, '2\u00a0990 ₸');
     assert.equal(app.$('billing-transfer-period').textContent, 'За 30 дней');
-    assert.equal(app.$('billing-transfer-card').value, '');
-    assert.equal(app.$('billing-requisites').hidden, true);
+    assert.equal(app.$('billing-transfer-card').value, TRANSFER_CARD_DISPLAY);
+    assert.equal(app.$('billing-requisites').hidden, false);
+    assert.equal(app.$('billing-transfer-steps').hidden, true);
     assert.equal(app.$('billing-transfer-card').readOnly, true);
     assert.equal(app.$('billing-transfer-card').closest('details'), null);
     assert.match(app.w.document.querySelector('.billing-transfer-steps').textContent, /email вашего аккаунта SatuCard/);
@@ -132,31 +133,36 @@ test('copy returns only the card digits and offers manual copying when clipboard
   } finally { app.dom.window.close(); }
 });
 
-test('bank details require enabled payments and a matching pending order', t => {
+test('authenticated users can see the recipient but checkout requires a matching pending order', t => {
+  const oldUrl = process.env.PAYMENT_CHECKOUT_URL;
+  t.after(() => { if (oldUrl === undefined) delete process.env.PAYMENT_CHECKOUT_URL; else process.env.PAYMENT_CHECKOUT_URL = oldUrl; });
+  process.env.PAYMENT_CHECKOUT_URL = 'https://example.org/pay';
   for (const key of ['SAI_PAID_ACCESS_ENABLED', 'SAI_PAYMENT_REQUESTS_ENABLED']) {
     const previous = process.env[key];
     t.after(() => { if (previous === undefined) delete process.env[key]; else process.env[key] = previous; });
     process.env[key] = 'true';
   }
   const order = { status: 'pending', planId: 'plus', amountKzt: 2990 };
-  const quote = orders => paymentDetails(orders, publicPlans()).transferCard;
+  const quote = orders => paymentDetails(orders, publicPlans()).checkoutUrl ?? undefined;
+  assert.equal(paymentDetails().transferCard, TRANSFER_CARD_DISPLAY);
   assert.equal(quote([]), undefined);
   assert.equal(quote([{ ...order, status: 'cancelled' }]), undefined);
   assert.equal(quote([{ ...order, amountKzt: 3000 }]), undefined);
   assert.equal(quote([{ ...order, planId: 'plus_yearly', amountKzt: 35880 }]), undefined);
-  assert.equal(quote([order]), TRANSFER_CARD_DISPLAY);
+  assert.equal(quote([order]), process.env.PAYMENT_CHECKOUT_URL);
   process.env.SAI_PAYMENT_REQUESTS_ENABLED = 'false';
   assert.equal(quote([order]), undefined);
 });
 
-test('changing plan and failed refresh remove the account transfer number', async () => {
+test('changing plans keeps the number but hides payment steps, failed refresh clears the number', async () => {
   const app = await setup({ ordering: true, orders: [{ status: 'pending', planId: 'plus', amountKzt: 2990, createdAt: new Date() }] });
   try {
     const select = app.$('billing-plan');
     for (const plan of ['max', 'plus']) {
       select.value = plan;
       select.dispatchEvent(new app.w.Event('change'));
-      assert.equal(app.$('billing-transfer-card').value, plan === 'plus' ? TRANSFER_CARD_DISPLAY : '');
+      assert.equal(app.$('billing-transfer-card').value, TRANSFER_CARD_DISPLAY);
+      assert.equal(app.$('billing-transfer-steps').hidden, plan !== 'plus');
     }
     app.fail();
     app.$('billing-refresh').click();
