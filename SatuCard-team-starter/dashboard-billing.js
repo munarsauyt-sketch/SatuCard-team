@@ -8,6 +8,9 @@ const date = value => new Intl.DateTimeFormat('ru-RU', {
 }).format(new Date(value));
 const labels = { pending: 'На проверке', confirmed: 'Подтверждена', cancelled: 'Отменена', rejected: 'Отклонена' };
 const status = $('billing-status');
+const receiptEmail = $('billing-receipt-email');
+receiptEmail.textContent = SUPPORT.emails[0];
+receiptEmail.href = 'mailto:' + SUPPORT.emails[0] + '?subject=' + encodeURIComponent('SatuCard · Чек об оплате тарифа');
 let busy = false;
 let pendingCreate = null;
 let generation = 0;

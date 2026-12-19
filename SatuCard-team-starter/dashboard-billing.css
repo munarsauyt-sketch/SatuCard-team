@@ -63,6 +63,35 @@
 .billing-transfer-card-row input { flex: 1 1 210px; width: auto; font-size: 17px; font-weight: 650; letter-spacing: .04em; }
 .billing-transfer-steps:not([hidden]) { display: grid; gap: 10px; padding-left: 18px; margin-block: 16px; font-size: 12px; line-height: 1.65; color: var(--brand-muted); }
 .billing-transfer-steps strong { color: var(--brand-ink); }
+.billing-receipt {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--brand-accent-ink) 8%, var(--ui-panel, var(--surface)));
+  color: var(--brand-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.billing-receipt svg { flex: none; color: var(--brand-accent-ink); }
+.billing-receipt > div { min-width: 0; }
+#billing-receipt-email {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px 0 6px;
+  color: var(--brand-accent-ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.billing-transfer .billing-receipt p { margin: 0; color: var(--brand-muted); font-size: 13px; line-height: 1.5; }
+@media (max-width: 480px) {
+  .billing-receipt { padding: 12px; gap: 8px; }
+  .billing-receipt svg { display: none; }
+}
 #billing-copy-status { margin: 6px 0; color: var(--brand-muted); font-size: 12px; }
 #billing-copy-status:empty { display: none; }
 #billing-transfer-note { padding: 12px; border: 1px solid var(--ui-edge, var(--line)); border-radius: 9px; color: var(--brand-ink); font-size: 12px; line-height: 1.6; }

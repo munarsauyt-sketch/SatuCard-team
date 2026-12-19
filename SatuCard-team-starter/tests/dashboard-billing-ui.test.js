@@ -49,6 +49,10 @@ test('Plus from pricing shows 2990 KZT and recipient details when orders are clo
     assert.equal(app.$('billing-transfer-card').value, TRANSFER_CARD_DISPLAY);
     assert.equal(app.$('billing-requisites').hidden, false);
     assert.equal(app.$('billing-transfer-steps').hidden, true);
+    const receipt = app.$('billing-receipt-email');
+    assert.equal(receipt.textContent, 'munarsauyt@gmail.com');
+    assert.equal(new URL(receipt.href).pathname, receipt.textContent);
+    assert.match(new URL(receipt.href).searchParams.get('subject'), /SatuCard/);
     assert.equal(app.$('billing-transfer-card').readOnly, true);
     assert.equal(app.$('billing-transfer-card').closest('details'), null);
     assert.match(app.w.document.querySelector('.billing-transfer-steps').textContent, /email вашего аккаунта SatuCard/);
